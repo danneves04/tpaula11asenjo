@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Produto</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap');
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root { --bg:#0f0f0f; --surface:#1a1a1a; --border:#2e2e2e; --accent:#e8c84a; --text:#e8e8e8; --muted:#888; --error:#e84a4a; }
+        body { background:var(--bg); color:var(--text); font-family:'DM Sans',sans-serif; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:2rem; }
+        .card { background:var(--surface); border:1px solid var(--border); padding:2.5rem; width:100%; max-width:480px; }
+        .card-header { margin-bottom:2rem; }
+        h2 { font-family:'Bebas Neue',sans-serif; font-size:2.2rem; letter-spacing:0.1em; color:var(--accent); }
+        .card-header p { color:var(--muted); font-size:0.82rem; letter-spacing:0.15em; text-transform:uppercase; margin-top:0.2rem; }
+        .field { margin-bottom:1.4rem; }
+        label { display:block; font-size:0.75rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--muted); margin-bottom:0.5rem; }
+        input { width:100%; background:var(--bg); border:1px solid var(--border); color:var(--text); font-family:'DM Sans',sans-serif; font-size:1rem; padding:0.75rem 1rem; outline:none; transition:border-color 0.2s; }
+        input:focus { border-color:var(--accent); }
+        input:invalid:not(:placeholder-shown) { border-color:var(--error); }
+        input:valid:not(:placeholder-shown) { border-color:#4ae87a; }
+        .actions { display:flex; gap:1rem; margin-top:2rem; }
+        button, .btn-back { flex:1; padding:0.85rem; font-family:'DM Sans',sans-serif; font-size:0.9rem; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; cursor:pointer; border:2px solid var(--accent); transition:background 0.2s,color 0.2s; text-decoration:none; text-align:center; }
+        button[type="submit"] { background:var(--accent); color:var(--bg); }
+        button[type="submit"]:hover { background:transparent; color:var(--accent); }
+        .btn-back { background:transparent; color:var(--accent); display:flex; align-items:center; justify-content:center; }
+        .btn-back:hover { background:var(--accent); color:var(--bg); }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="card-header">
+            <h2>Cadastrar Produto</h2>
+            <p>Preencha todos os campos</p>
+        </div>
+        <form action="pagCadastrar.jsp" method="POST">
+            <div class="field">
+                <label for="codigo">Código</label>
+                <input type="number" id="codigo" name="codigo" placeholder="Ex: 101" min="1" required />
+            </div>
+            <div class="field">
+                <label for="descricao">Descrição</label>
+                <input type="text" id="descricao" name="descricao" placeholder="Ex: Arroz Tipo 1 5kg" minlength="1" required />
+            </div>
+            <div class="field">
+                <label for="fabricante">Fabricante</label>
+                <input type="text" id="fabricante" name="fabricante" placeholder="Ex: Marca XYZ" minlength="1" required />
+            </div>
+            <div class="field">
+                <label for="qtd">Quantidade</label>
+                <input type="number" id="qtd" name="qtd" placeholder="Ex: 50" min="0" required />
+            </div>
+            <div class="field">
+                <label for="preco">Preço (R$)</label>
+                <input type="number" id="preco" name="preco" placeholder="Ex: 29.90" min="0" step="0.01" required />
+            </div>
+            <div class="actions">
+                <a href="index.html" class="btn-back">&#8592; Voltar</a>
+                <button type="submit">Cadastrar</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
